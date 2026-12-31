@@ -106,3 +106,5 @@ Write-Host " Log guardado en: C:\Windows\Temp\DespliegueTI.log" -ForegroundColor
 Write-Host "=====================================================" -ForegroundColor Cyan
 
 Stop-Transcript
+Start-Sleep -Seconds 5
+Restart-Computer -Force
