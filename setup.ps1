@@ -76,19 +76,18 @@ Write-Host "[6/7] Instalando aplicaciones corporativas estandar..." -ForegroundC
 # Actualizar fuentes de winget aceptando acuerdos automaticamente
 winget source update --disable-interactivity
 
-$AppsConIdioma = @(
-    @{ Id = "Google.Chrome"; Lang = "es" },
+$ListaApps = @(
+    @{ Id = "Google.Chrome"; Lang = "" },
     @{ Id = "Mozilla.Firefox"; Lang = "es-ES" },
-    @{ Id = "Adobe.Acrobat.Reader.64-bit"; Lang = "es-ES" },
+    @{ Id = "Adobe.Acrobat.Reader.64-bit"; Lang = "" },
     @{ Id = "7zip.7zip"; Lang = "" },
-    @{ Id = "Microsoft.Office"; Lang = "es-ES" },
-    @{ Id = "9WZDNCRFJBH4"; Lang = "" }
+    @{ Id = "Microsoft.Office"; Lang = "" }
 )
 
-foreach ($Item in $AppsConIdioma) {
-    $argsList = @("install", "--id", $Item.Id, "--exact", "--silent", "--accept-package-agreements", "--accept-source-agreements", "--disable-interactivity")
-    if ($Item.Lang) { $argsList += @("--locale", $Item.Lang) }
-    & winget @argsList
+foreach ($AppItem in $ListaApps) {
+    $cmd = @("install", "--id", $AppItem.Id, "--exact", "--silent", "--accept-package-agreements", "--accept-source-agreements", "--disable-interactivity")
+    if ($AppItem.Lang -ne "") { $cmd += @("--locale", $AppItem.Lang) }
+    & winget @cmd
 }
 
 # 5. PARCHE DE SEGURIDAD ACUMULATIVO DE DICIEMBRE 2026 (WINDOWS 11 26H2)
