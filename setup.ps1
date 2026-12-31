@@ -89,7 +89,7 @@ foreach ($AppItem in $ListaApps) {
     if ($AppItem.Lang -ne "") { $cmd += @("--locale", $AppItem.Lang) }
     & winget @cmd
 }
-
+<#
 # 5. PARCHE DE SEGURIDAD ACUMULATIVO DE DICIEMBRE 2026 (WINDOWS 11 26H2)
 Write-Host "[7/7] Instalando parche acumulativo especifico (KB5143579 / KB5135566)..." -ForegroundColor Yellow
 
@@ -100,7 +100,7 @@ Import-Module PSWindowsUpdate
 
 # Buscar e instalar unicamente los KB exactos de diciembre 2026 sin reiniciar abruptamente
 Get-WindowsUpdate -KBArticleID "KB5143579","KB5135566" -AcceptAll -Install -IgnoreReboot
-
+#>
 Write-Host "=====================================================" -ForegroundColor Cyan
 Write-Host " CONFIGURACION FINALIZADA. REINICIA EL EQUIPO." -ForegroundColor Cyan
 Write-Host " Log guardado en: C:\Windows\Temp\DespliegueTI.log" -ForegroundColor Gray
