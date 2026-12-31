@@ -8,16 +8,11 @@ Start-Transcript -Path "C:\Windows\Temp\DespliegueTI.log" -Append
 # 0. PARTICIONADO DE DISCO: C: EN 250GB Y D: CON EL ESPACIO RESTANTE
 Write-Host "[1/7] Configurando particiones C: (250GB) y D: (Datos)..." -ForegroundColor Yellow
 
-$ParticionC = Get-Partition -DriveLetter C
-$Tamano250GB = 250GB
-
-# Verificar que la unidad C: sea mayor a 260GB antes de recortar (evita errores en discos pequeños)
-if ($ParticionC.Size -gt 260GB) {
-    Resize-Partition -DriveLetter C -Size $Tamano250GB
-    New-Partition -DiskNumber $ParticionC.DiskNumber -UseMaximumSize -DriveLetter D | Format-Volume -FileSystem NTFS -NewFileSystemLabel "Datos" -Confirm:$false
-    Write-Host " -> Unidad C: ajustada a 250GB y unidad D: (Datos) creada correctamente." -ForegroundColor Green
-} else {
-    Write-Host " -> El disco es menor o igual a 260GB; se omite la creacion de la unidad D:." -ForegroundColor Gray
+$d = (Get-Partition -DriveLetter C).DiskNumber
+Get-Partition -DriveLetter D -ErrorAction SilentlyContinue | Set-Partition -NewDriveLetter Z
+if ((Get-Partition -DriveLetter C).Size -gt 260GB) { Resize-Partition -DriveLetter C -Size 250GB }
+if ((Get-Disk -Number $d).LargestFreeExtent -gt 10GB) {
+    New-Partition -DiskNumber $d -UseMaximumSize -DriveLetter D | Format-Volume -FileSystem NTFS -NewFileSystemLabel "Datos" -Confirm:$false
 }
 
 Write-Host "=====================================================" -ForegroundColor Cyan
@@ -84,7 +79,7 @@ $AppsConIdioma = @(
     @{ Id = "Mozilla.Firefox"; Lang = "es-ES" },
     @{ Id = "Adobe.Acrobat.Reader.64-bit"; Lang = "es-ES" },
     @{ Id = "7zip.7zip"; Lang = "" },
-    @{ Id = "Microsoft.Office"; Lang = "es-ES" }
+    @{ Id = "Microsoft.Office"; Lang = "es-ES" },
     @{ Id = "9WZDNCRFJBH4"; Lang = "" }
 )
 
