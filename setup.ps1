@@ -13,7 +13,9 @@ Get-Partition -DriveLetter D -ErrorAction SilentlyContinue | Set-Partition -NewD
 if ((Get-Partition -DriveLetter C).Size -gt 260GB) { Resize-Partition -DriveLetter C -Size 250GB }
 if ((Get-Disk -Number $d).LargestFreeExtent -gt 10GB) {
     New-Partition -DiskNumber $d -UseMaximumSize -DriveLetter D | Format-Volume -FileSystem NTFS -NewFileSystemLabel "Datos" -Confirm:$false
+    New-Item -Path "D:\TemporalSoporte" -ItemType Directory -Force | Out-Null
 }
+
 
 Write-Host "=====================================================" -ForegroundColor Cyan
 Write-Host " INICIANDO CONFIGURACION AUTOMATICA EN LA NUBE (TI)" -ForegroundColor Cyan
